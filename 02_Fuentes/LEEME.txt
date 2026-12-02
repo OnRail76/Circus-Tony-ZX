@@ -46,7 +46,7 @@ Código comienza en 0x8000, sprites predesplazados 0xB000–0xD9FF,
 entidades desde 0xDC00. 28 fotogramas predesplazados (0xB000–0xD9FF).
 Los 22 fotogramas anteriores, tiles, logotipo y fuente son idénticos a V0.4.
 
-ESTADO: edición V1.0 aprobada por el autor. Binarios idénticos a V0.5.1.
+ESTADO: edición V1.0 aprobada por el autor. Base V0.5.1 con revisión exclusivamente visual del título (50+ y miniatura del aro actual).
 Verificación estructural y recompilación reproducible; sin nueva prueba independiente en emulador.
 NOVEDADES V0.5
 - Impacto: estrella XOR temporal sin cambiar atributos de sprites ajenos.

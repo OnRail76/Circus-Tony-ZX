@@ -8,9 +8,10 @@ ZX Spectrum 48K | © 2026 Tony C. Ware
 04_Arte: carátula original 3840 × 5427, sprites PNG RGBA, fuente y logo.
 05_Historia: atlas y capturas del prototipo, no de la V1.0.
 
-El juego es exactamente la compilación V0.5.1 aprobada por el autor.
-Se ha cambiado la denominación editorial, no el código ni los ejecutables.
-Recompilación idéntica por SHA-256, verificación TAP y SNA correcta.
+Base: compilación V0.5.1 aprobada por el autor.
+Revisión de título: 50+ puntos por aro y miniatura del aro acrobático.
+Sin cambios en las reglas de juego. TAP y SNA recompilados y verificados.
+El dossier conserva la memoria de la edición originalmente aprobada.
 No se han realizado nuevas pruebas independientes en emulador.
 Créditos: Tony C. Ware, dirección y criaturas; Lolocop, prototipo El domador.
 Asistencia de Claude en la primera implementación y ChatGPT en la recuperación.

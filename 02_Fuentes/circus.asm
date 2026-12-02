@@ -2995,10 +2995,22 @@ dt_c:   push hl
         ld a,0x72
         ld (sa_t),a
         ld (sa_b),a
-        ld a,RING0
+        ; Miniatura del aro acrobatico actual, exclusivamente para el titulo.
+        ld hl,title_hoop_icon
         ld b,16
-        ld c,168
-        call spr_draw
+        ld c,21
+        ld a,0x72
+        call draw_cell
+        inc c
+        ld a,0x72
+        call draw_cell
+        inc b
+        dec c
+        ld a,0x72
+        call draw_cell
+        inc c
+        ld a,0x72
+        call draw_cell
         ld b,16
         ld c,216
         ld a,0x71
@@ -3848,7 +3860,9 @@ s_tag:      DB "DOMA A LOS DUENDES SATANICOS",0
 s_p10:      DB "10",0
 s_p20:      DB "20",0
 s_p30:      DB "30",0
-s_p50:      DB "50",0
+title_hoop_icon:
+        DB 3,15,15,28,24,56,56,48,224,240,120,60,28,12,12,4,48,56,56,24,28,15,15,3,4,12,12,28,60,120,240,224
+s_p50:      DB "50+",0
 s_go:       DB "      NORMAL      ",0
 s_hard_menu: DB "     HARDCORE     ",0
 s_menu2: DB "   AROS SIN FIN   ",0

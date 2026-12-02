@@ -44,3 +44,9 @@ Una idea original de Lolocop llevada al Más Allá por Tony C. Ware.
 Código bajo licencia MIT. Los recursos artísticos y musicales se rigen por derechos separados. © 2026 Tony C. Ware.
 
 ![Carátula oficial](04_Arte/CIRCUS_TONY_CARATULA_ULTRA_HD.png)
+
+<!-- circus-title-revision -->
+
+## Última edición: V1.0 — revisión de título
+
+[Descargar la última Release](https://github.com/OnRail76/Circus-Tony-ZX/releases/latest). El título indica 50+ puntos por aro y muestra el aro actualizado. Sin cambios jugables.
