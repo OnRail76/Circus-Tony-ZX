@@ -1,0 +1,8 @@
+ANÉCDOTAS DE LA FUNCIÓN
+
+1. Dos vidas para una idea. Una broma de Lolocop, El domador, casi quedó descartada. La reinterpretación sobrenatural inspirada por Circus Charlie también estuvo a punto de perderse por defectos técnicos.
+2. Objetos en las gradas. Los corazones y pociones se escapaban al público: el arreglo fijó las coordenadas del carril central y protegió la creación de entidades.
+3. Un látigo con mala lectura. La silueta inicial de Tony provocaba interpretaciones anatómicas involuntarias. Se redibujaron las poses de ataque y salto sin alterar las criaturas que el autor había diseñado en JSPaint.
+4. El salto encontró su sitio. Separar combate y aros convirtió un problema de controles en una segunda disciplina, que terminó teniendo su propio modo infinito.
+5. El público se queda. El autor defendió la estética temprana del Spectrum y la idea del público; su reacción a los acontecimientos enriqueció la función.
+6. Fumata blanca. Tras aprobar el menú manejable con un botón, el autor cerró la edición V1.0. No se modificó la compilación aprobada.

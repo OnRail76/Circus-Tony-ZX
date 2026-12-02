@@ -1,0 +1,28 @@
+CIRCUS TONY — V0.2 REPARACION TECNICA (candidata de pruebas)
+ZX Spectrum 48K | 2026 Tony C. Ware
+
+Se conserva la estetica, las nueve fases, controles, puntuaciones y resistencia
+original de los jefes. No es una version final validada en emulador.
+
+Cambios:
+- rnd conserva BC; corrige carriles de objetos y temporizadores aleatorios.
+- spawn_ent valida tipo y carril, fija objetos en X=112/carril 1 y evita duplicados.
+- El premio del jefe sustituye cualquier objeto previo.
+- Se preserva IX en el recorrido de entidades y consulta de vida del jefe.
+- Los jefes ya no desaparecen por contacto. Su generacion se aplaza hasta
+  encontrar una ranura libre; se suspenden nuevas oleadas mientras espera.
+- Colisiones horizontales sin aritmetica circular y anchura de jefe asimetrica.
+- El salto sigue contando durante el latigazo; se mantiene el bloqueo de
+  desplazamiento original durante el ataque para no desanclar su dibujo XOR.
+- Limite de alcance del latigo corregido; sin impacto cuando no es visible.
+- Efectos de partida repartidos en fragmentos breves por iteracion; el efecto
+  mas reciente sustituye al anterior. Melodias de titulo y finales intactas.
+- Pausa sin sobrescribir sprites: borde amarillo, cualquier tecla/fuego reanuda.
+- Esperas aceptan fuego Kempston; se filtran lecturas invalidas durante juego.
+- Recogida de objetos en suelo, proteccion contra desbordamiento de vidas y
+  umbral de vida extra; comprobacion de filas de sprites.
+
+Validacion: ensamblado correcto; verificar.py comprueba TAP, SNA y limites RAM.
+No se ha ejecutado en emulador. Pendiente comprobar: ritmo real, sonido,
+colisiones finas, solapamiento de atributos XOR, Kempston en hardware y final.
+Las capturas originales no se incluyen como capturas de esta revision.

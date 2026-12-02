@@ -31,10 +31,16 @@ Todo parece perdido, pero aún queda una esperanza: **TONY**, el valiente domado
 
 ## Descargas
 
-La edición definitiva incluye TAP, SNA, fuentes, atlas, manual, dossier y carátula Ultra HD. Consulta [Releases](https://github.com/OnRail76/Circus-Tony-ZX/releases) cuando esté publicada.
+La edición definitiva incluye TAP, SNA, fuentes, atlas, manual, dossier y carátula Ultra HD. Descarga la edición definitiva en [Release V1.0](https://github.com/OnRail76/Circus-Tony-ZX/releases/tag/v1.0).
+
+- [TAP](01_Juego/circus_tony.tap) · [SNA](01_Juego/circus_tony.sna)
+- [Dossier ilustrado](03_Documentacion/CIRCUS_TONY_V1.0_Dossier.pdf)
+- [Fuentes y compilación](02_Fuentes/LEEME.txt)
 
 ## Créditos y licencia
 
 Una idea original de Lolocop llevada al Más Allá por Tony C. Ware.
 
 Código bajo licencia MIT. Los recursos artísticos y musicales se rigen por derechos separados. © 2026 Tony C. Ware.
+
+![Carátula oficial](04_Arte/CIRCUS_TONY_CARATULA_ULTRA_HD.png)

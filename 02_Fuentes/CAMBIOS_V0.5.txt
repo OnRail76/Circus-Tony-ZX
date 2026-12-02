@@ -1,0 +1,16 @@
+CIRCUS TONY V0.5 — Candidata de pruebas
+
+Base V0.4. Se mantienen los 15 actos, 3 reyes, aros sin fin, director,
+trucos, controles, carga única y gráficos originales. Nuevos fotogramas
+para explosión, celebración, impacto y aros. Temporización de daño
+basada en interrupciones PAL de la ROM, no en actualizaciones de juego.
+La pérdida de vida interrumpe el látigo y la acrobacia; la acción se
+pausa brevemente durante la explosión y luego continúa. El jugador
+recupera el control y conserva protección durante 100 interrupciones.
+Si pierde la última vida se muestra la explosión antes del Game Over.
+
+Verificado: ensamblado, checksums y carga TAP/SNA, límites RAM, igualdad
+exacta de los 22 fotogramas previos y decorados, tipografía y logotipo.
+No se ha ejecutado en un emulador. Probar específicamente las pérdidas
+de vida en combate y aros, última vida, pausa, transiciones, demo,
+celebración final, parpadeo y puntuación por encima de 65535.

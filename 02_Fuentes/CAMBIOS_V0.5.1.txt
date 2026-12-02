@@ -1,0 +1,8 @@
+V0.5.1 — Menú arcade navegable
+Q/A o joystick arriba/abajo; ESPACIO/fuego confirma.
+Tres modos; sin selección numérica de dispositivo ni modo.
+El truco cambia a izquierda, izquierda, fuego para evitar conflicto con el menú.
+5 y 6 conservan las funciones ocultas.
+Selección circular y detección de flancos; espera de liberación antes de jugar.
+Sin cambios en gameplay ni recursos gráficos.
+Compilación y pruebas estructurales verificadas; pendiente prueba en emulador.

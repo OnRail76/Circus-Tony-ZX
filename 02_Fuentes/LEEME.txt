@@ -1,0 +1,67 @@
+CIRCUS TONY V1.0 — (compilación V0.5.1 aprobada) — ZX Spectrum 48K — (c) 2026 Tony C. Ware
+Origen: El Domador, prototipo de Lolocop. Inspiración: Circus Charlie.
+Base: V0.4, probada por el autor. Carga única.
+
+MENU
+Menú navegable: Q/A o arriba/abajo del Kempston. ESPACIO/fuego confirma.
+NORMAL, HARDCORE, AROS SIN FIN. Teclado y Kempston autodetectado simultáneos.
+5: selector de fase oculto (cicla 01–15); 6: alterna invulnerabilidad de prueba.
+También izquierda, soltar, izquierda, soltar, fuego en título: alternar truco.
+O/P o Z/X, Q/A: movimiento en combate. ESPACIO/fuego: látigo.
+En aros solo ESPACIO/fuego: saltar. H: pausa. Los récords duran la sesión.
+
+CAMPAÑA: 15 FASES
+Combate: 1,3,5,6,8,10,11,13,15. Jefes al terminar 5,10,15.
+Acrobacias: 2,4,7,9,12,14 (9,10,11,12,14,15 aros).
+Objetivo combate: 8 + fase/2 (redondeado hacia abajo) enemigos domados.
+Reyes Duende: Bufón, Ilusionista, Maestro de Ceremonias. 8/12/16 golpes.
+Bolas de fuego no latigueables, sin penalización por escapar. Velocidad de
+proyectil creciente, aviso visual y cadencia final más agresiva. Invocan
+criaturas ocasionalmente. Mantienen los sprites originales.
+Victoria: fuego inicia otra función con puntos y vidas conservados; aumenta
+la presión hasta tres escalones adicionales. Hardcore aumenta presión.
+
+DIRECTOR Y PUNTOS
+Presupuesto de peligro, separación, variedad de carril y tipo, pausas,
+eventos de concentración de criaturas y semilla variable. Multiplicador
+x1–x5 de enemigos domados; perder vida o dejar escapar enemigos lo reinicia.
+Objetos en x112, carril central, máximo uno. Corazón +1 vida (máximo 5),
+poción restaura látigo. Público acelera con éxitos/daños, se detiene en jefes
+cuando no hay reacción activa. Top 5 de campaña al acabar la partida.
+Puntuación de seis cifras, almacenada en decenas (máximo 655350 puntos).
+No hay persistencia en disco. La vida extra sigue siendo cada 2000 puntos.
+
+AROS SIN FIN
+Modo independiente de supervivencia, récord separado; bloques de diez aros,
+velocidad creciente hasta límite, distancias variables y puntos por racha.
+Aros con silueta de llamas y alternancia de color, suelo animado por celdas,
+cartel de acto, pista de salto clara. Sin enemigos ni látigo. En campaña hay
+200 puntos por completar un acto perfecto. El modo infinito no acaba por
+cantidad de aros, sino por agotar vidas.
+
+BUILD
+python3 construir.py — genera TAP y SNA.
+python3 verificar.py — checksums TAP, contenido y tamaño SNA, límites RAM.
+Código comienza en 0x8000, sprites predesplazados 0xB000–0xD9FF,
+entidades desde 0xDC00. 28 fotogramas predesplazados (0xB000–0xD9FF).
+Los 22 fotogramas anteriores, tiles, logotipo y fuente son idénticos a V0.4.
+
+ESTADO: edición V1.0 aprobada por el autor. Binarios idénticos a V0.5.1.
+Verificación estructural y recompilación reproducible; sin nueva prueba independiente en emulador.
+NOVEDADES V0.5
+- Impacto: estrella XOR temporal sin cambiar atributos de sprites ajenos.
+- Daño: explosión en dos fotogramas durante 12 interrupciones PAL (~0,24 s),
+  con pausa breve de la acción; después 100 interrupciones (~2 s) de
+  invulnerabilidad y parpadeo. También en los aros y en la última vida.
+  La pausa H no consume el temporizador. El reloj usa FRAMES de la ROM.
+- Victoria: pose de celebración animada en una escena limpia, ovación y
+  opción de otra función. Los puntos y vidas se conservan.
+- Demo de combate automática tras 750 iteraciones del título sin entrada;
+  termina tras 1000 iteraciones o al pulsar una tecla/mando. No puntúa.
+- Decoración de carpa y barandilla diferenciada por tercio de campaña.
+- Dos fotogramas de aros con fuego animado, racha visible y velocidad máxima
+  de 5 píxeles por actualización. Hardcore y vueltas elevan su velocidad.
+- Menú protegido de sobreescritura por la autodetección Kempston; selector
+  y truco muestran estado en la fila libre sobre el lema.
+- No se altera el arte de las criaturas ni del público. Normal y Hardcore
+  comparten tabla de campaña. La dificultad necesita validación jugando.
