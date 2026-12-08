@@ -1,0 +1,33 @@
+CIRCUS TONY V1.1 — LA MALDICION DIMENSIONAL
+Una idea original de Lolocop llevada al Más Allá por Tony C. Ware.
+Base: V1.0 con título corregido, intacta como copia de seguridad.
+
+Tras derrotar cada Rey Duende (actos 5, 10 y 15), comienza su segunda forma.
+- Bufón: máscara de payaso, 12 impactos, fuego en la zona central.
+- Ilusionista: calavera cornuda de tres ojos, 16 impactos, tres bandas de fuego.
+- Pulpoth: pulpo coronado, 20 impactos, fuego más repartido y salvas adicionales
+  a media vida.
+Los tres decorados son bitmaps 128x72 con atributos por celda 8x8, generados
+por giant_art.py; giant_art.asm ya contiene sus datos para compilar sin Pillow.
+Un único motor vertical, tres proyectiles simultáneos como máximo, intervalos
+variables, mayor presión en Hardcore y vueltas posteriores. O/P o mando a
+izquierda/derecha; ESPACIO/fuego para azotar arriba (también mantener pulsado).
+El golpe se aplica dentro de la ventana central de la máscara. Se usa la
+energía del látigo, barra de jefe, HUD, explosión y protección de Tony del
+motor anterior. El nuevo fotograma de Tony conecta el látigo con la mano.
+Al ganar se añade una recompensa de 1000 puntos y se ejecuta la progresión
+anterior, con su corazón de recompensa y siguiente acto cuando corresponda.
+No se han modificado los 28 fotogramas originales, público, tiles, fuente,
+logo ni música. El público queda sustituido por la máscara solo durante
+estos enfrentamientos. Los tres reyes normales y AROS SIN FIN se conservan.
+
+El TAP/SNA circus_tony es la compilación normal completa.
+
+BUILD: python3 construir.py; python3 verificar.py.
+Regenerar arte (opcional, requiere Pillow): python3 giant_art.py.
+Carga de código desde 0x6800, sprites desde 0xB000, entidades desde 0xDC00.
+Verificación estructural y conservación de recursos completadas. No se ha
+realizado ejecución Z80 en emulador; colisiones, tiempos, equilibrio y
+transiciones no han sido verificados de manera independiente en emulador.
+
+Edición pública: sin invulnerabilidad secreta, selector de fase ni snapshots de acceso directo. La documentación histórica V1.0 no describe las opciones vigentes.

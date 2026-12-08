@@ -37,7 +37,7 @@ T_HEART     EQU 6
 T_POTION    EQU 7
 T_FIRE      EQU 8
 
-        ORG 0x8000
+        ORG 0x6800
 start:  di
         ld sp,0xFF00
         im 1
@@ -53,6 +53,8 @@ start:  di
 
 ; ------------------------------------------------------------
 title:  xor a
+        ld (giant_on),a
+        ld (giant_request),a
         ld (demo),a
         ld (phase),a
         ld (idle_ticks),a
@@ -62,9 +64,6 @@ title:  xor a
         ld (runner),a
         ld (boss_on),a
         ld (crowd_react),a
-        ld (start_phase),a
-        ld (cheat),a
-        ld (cheat_steps),a
         ld (menu_choice),a
         ld (bordr),a
         out (0xFE),a
@@ -91,14 +90,6 @@ tt_w:   halt
         ld a,(kdet)
         ld (ctl),a
         call title_idle
-        ld a,0xF7
-        in a,(0xFE)
-        bit 4,a
-        jp z,select_phase
-        ld a,0xEF
-        in a,(0xFE)
-        bit 4,a
-        jp z,toggle_cheat
         call wave_step
         call rnd
         or 1
@@ -118,15 +109,8 @@ tt_w:   halt
         jr nz,menu_up
         bit 4,a
         jr nz,menu_down
-        bit 0,a
-        jr nz,menu_secret
-        bit 1,a
-        jr nz,menu_clear_secret
         bit 2,a
         jp z,tt_w
-        ld a,(cheat_steps)
-        cp 2
-        jr z,tt_activate
         ld a,(menu_choice)
         or a
         jr z,tt_normal
@@ -149,25 +133,8 @@ menu_down:
         xor a
 menu_change:
         ld (menu_choice),a
-        xor a
-        ld (cheat_steps),a
         call draw_menu
         jp tt_w
-menu_secret:
-        ld a,(cheat_steps)
-        cp 2
-        jp nc,tt_w
-        inc a
-        ld (cheat_steps),a
-        jp tt_w
-menu_clear_secret:
-        xor a
-        ld (cheat_steps),a
-        jp tt_w
-tt_activate:
-        xor a
-        ld (cheat_steps),a
-        jp toggle_cheat
 tt_normal:
         xor a
         ld (hard),a
@@ -178,7 +145,6 @@ hard_start:
         jr mode_start
 runner_start:
         xor a
-        ld (start_phase),a
         ld (hard),a
         ld a,1
         ld (runner),a
@@ -192,8 +158,7 @@ new_game:
         ld (px),a
         ld a,1
         ld (lane),a
-        ld a,(start_phase)
-        inc a
+        ld a,1
         ld (phase),a
         ld a,3
         ld (lives),a
@@ -217,6 +182,8 @@ new_game:
         ld (wh_len),a
         ld (frame),a
         ld (acro_on),a
+        ld (giant_on),a
+        ld (giant_request),a
         ld (acro_request),a
         ld (last_lane),a
         ld (last_type),a
@@ -276,11 +243,17 @@ mainloop:
         ld a,(acro_on)
         or a
         jp nz,acro_frame
+        ld a,(giant_on)
+        or a
+        jp nz,giant_frame
         call player_update
         call ents_update
         ld a,(death_timer)
         or a
         jp nz,frame_end
+        ld a,(giant_request)
+        or a
+        jp nz,giant_enter
         ld a,(acro_request)
         or a
         jp nz,acro_enter
@@ -336,9 +309,6 @@ game_over:
         ld a,(demo)
         or a
         jp nz,title
-        ld a,(cheat)
-        or a
-        jr nz,go_normal
         ld a,(runner)
         or a
         jr z,go_normal
@@ -357,12 +327,6 @@ go_normal:
         ld c,9
         call print_str
         ld a,(runner)
-        or a
-        jr nz,go_snd
-        ld a,(cheat)
-        or a
-        jr nz,go_snd
-        ld a,(start_phase)
         or a
         jr nz,go_snd
         call rank_score
@@ -425,12 +389,6 @@ victory:
         ld b,20
         ld c,6
         call print_str
-        ld a,(cheat)
-        or a
-        jr nz,vi_snd
-        ld a,(start_phase)
-        or a
-        jr nz,vi_snd
         ld hl,(score)
         ld de,(hiscore)
         or a
@@ -798,6 +756,14 @@ prd_celebrate:
         ld d,P_STAND0
         jr prd_f
 prd_normal:
+        ld a,(giant_on)
+        or a
+        jr z,prd_regular
+        ld a,(giant_attack)
+        or a
+        ld d,P_UPWHIP
+        jr nz,prd_f
+prd_regular:
         ld a,(wt)
         or a
         ld d,P_WHIP
@@ -1106,9 +1072,6 @@ epc_lim: ld a,d
 epc_w:  jp player_hit
 
 player_hit:
-        ld a,(cheat)
-        or a
-        ret nz
         xor a
         ld (combo),a
         ld a,80
@@ -1304,6 +1267,10 @@ pb_l:   ld b,a
         jp draw_act
 
 boss_dead:
+        ld a,1
+        ld (giant_request),a
+        ret
+boss_dead_original:
         xor a
         ld (boss_on),a
         ld a,100
@@ -2110,9 +2077,6 @@ ac_miss:
         xor a
         ld (ring_chain),a
         call draw_chain
-        ld a,(cheat)
-        or a
-        jp nz,ac_end
         ld a,(inv)
         or a
         jp nz,ac_end
@@ -2549,6 +2513,9 @@ cc_p:   ld a,c
         ret
 
 wave_step:
+        ld a,(giant_on)
+        or a
+        ret nz
         ld a,(crowd_react)
         or a
         jr z,wave_normal
@@ -2808,6 +2775,18 @@ dbb_s:  push de
 
 ; A = hp*5 del jefe vivo (0 si no hay)
 boss_hp5:
+        ld a,(giant_on)
+        or a
+        jr z,bh_regular
+        ld a,(giant_hp)
+        push bc
+        ld b,a
+        add a,a
+        add a,a
+        add a,b
+        pop bc
+        ret
+bh_regular:
         push ix
         push bc
         ld ix,ENTS
@@ -3254,6 +3233,9 @@ act_text:
         jp nz,draw_demo_label
         jp draw_combo
 draw_combo:
+        ld a,(giant_on)
+        or a
+        ret nz
         ld a,(acro_on)
         or a
         ret nz
@@ -3286,43 +3268,8 @@ s_boss1: DB "REY DUENDE I: BUFON",0
 s_boss2: DB "REY DUENDE II: ILUSIONISTA",0
 s_boss3: DB "III: MAESTRO DE CEREMONIAS",0
 tile_acfloor2: DB 0xFF,0,0x55,0,0,0,0,0
-cheat_steps: DB 0
 menu_choice: DB 0
 menu_prev: DB 0
-select_phase:
-        ld hl,start_phase
-        inc (hl)
-        ld a,(hl)
-        cp 15
-        jr c,sel_show
-        ld (hl),0
-sel_show:
-        ld a,(hl)
-        inc a
-        ld l,a
-        ld h,0
-        ld b,14
-        ld c,24
-        ld a,0x70
-        ld (ps_attr),a
-        call print_num
-        call wait_release
-        jp tt_w
-toggle_cheat:
-        ld a,(cheat)
-        xor 1
-        ld (cheat),a
-        ld hl,s_cheat_off
-        jr z,cheat_show
-        ld hl,s_cheat_on
-cheat_show:
-        ld b,14
-        ld c,2
-        ld a,0x70
-        ld (ps_attr),a
-        call print_str
-        call wait_release
-        jp tt_w
 show_ranks:
         call cls
         ld a,0x47
@@ -3361,10 +3308,6 @@ rank_show_loop:
         ld b,20
         ld c,5
         jp print_str
-start_phase: DB 0
-cheat: DB 0
-s_cheat_on: DB "TRUCO SI",0
-s_cheat_off: DB "TRUCO NO",0
 s_ranks: DB "TOP 5 FUNCION",0
 s_runner_rec: DB "RECORD AROS SIN FIN",0
 s_return: DB "PULSA FUEGO O TECLA",0
@@ -3607,9 +3550,7 @@ idle_count:
         pop hl
         ld a,1
         ld (demo),a
-        ld (cheat),a
         xor a
-        ld (start_phase),a
         ld (hard),a
         ld (runner),a
         ld (ctl),a

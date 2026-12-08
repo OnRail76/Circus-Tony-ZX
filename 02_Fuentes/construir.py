@@ -12,7 +12,7 @@ NAME = "CircusTony"
 
 def build_source():
     src = open(os.path.join(HERE, 'circus.asm'), encoding='utf-8').read()
-    return arte.data_asm_head(SPR_RAM) + "\n" + src + "\n" + arte.data_asm(SPR_RAM)
+    return arte.data_asm_head(SPR_RAM) + "\n" + src + "\n" + open(os.path.join(HERE, "giant.asm")).read() + "\n" + open(os.path.join(HERE, "giant_art.asm")).read() + "\n" + arte.data_asm(SPR_RAM)
 
 
 def tap_block(flag, data):

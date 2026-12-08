@@ -1,17 +1,18 @@
-CIRCUS TONY V1.0 — EDICIÓN DEFINITIVA
-ZX Spectrum 48K | © 2026 Tony C. Ware
-1 de diciembre de 2026
+CIRCUS TONY V1.1 — LA MALDICIÓN DIMENSIONAL
+ZX Spectrum 48K · Carga única · © 2026 Tony C. Ware
+Una idea original de Lolocop llevada al Más Allá por Tony C. Ware.
 
-01_Juego: TAP de carga única y snapshot SNA.
-02_Fuentes: ensamblador Z80, generador artístico y herramientas Python 3.
-03_Documentacion: dossier ilustrado (manual, atlas, memoria, crítica).
-04_Arte: carátula original 3840 × 5427, sprites PNG RGBA, fuente y logo.
-05_Historia: atlas y capturas del prototipo, no de la V1.0.
+01_Juego: TAP y SNA oficiales.
+02_Fuentes: código, datos y herramientas de compilación/verificación.
+03_Documentacion: dossier histórico V1.0 y suplemento ilustrado V1.1.
+04_Arte: carátula Ultra HD, sprites y nuevas máscaras reales.
+05_Historia: documentación y capturas del prototipo, anecdotario.
 
-Base: compilación V0.5.1 aprobada por el autor.
-Revisión de título: 50+ puntos por aro y miniatura del aro acrobático.
-Sin cambios en las reglas de juego. TAP y SNA recompilados y verificados.
-El dossier conserva la memoria de la edición originalmente aprobada.
-No se han realizado nuevas pruebas independientes en emulador.
-Créditos: Tony C. Ware, dirección y criaturas; Lolocop, prototipo El domador.
-Asistencia de Claude en la primera implementación y ChatGPT en la recuperación.
+La V1.1 es la edición aprobada por el autor. Se han eliminado los trucos y accesos de prueba.
+La protección normal de dos segundos tras perder una vida permanece.
+Kempston autodetectado o teclado O/P/Q/A/ESPACIO. Sinclair no soportado.
+El final se conserva. RODAS II no forma parte de esta versión.
+Verificación estructural y recompilación reproducible; sin nueva prueba
+independiente en emulador. SHA256SUMS.txt verifica todo el contenido.
+
+Edición pública: sin invulnerabilidad secreta, selector de fase ni snapshots de acceso directo. La documentación histórica V1.0 no describe las opciones vigentes.

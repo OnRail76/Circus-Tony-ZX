@@ -364,6 +364,27 @@ for y in range(32):
     HOOP_ALT.append(row)
 FRAMES += [sp(HOOP_ALT[:16]), sp(HOOP_ALT[16:])]
 FRAME_NAMES += ['HOOP_ALT_TOP','HOOP_ALT_BOTTOM']
+# New frame appended; all existing frame indices and bitmap data stay unchanged.
+P_UPWHIP = sp([
+ '.....#####...#..',
+ '.....#####..##..',
+ '...########.##..',
+ '.....######.##..',
+ '.....##.#.###...',
+ '.....########...',
+ '....########....',
+ '...##.#####.....',
+ '...##.#####.....',
+ '...##.#####.....',
+ '......#####.....',
+ '......#####.....',
+ '......##.##.....',
+ '......##.##.....',
+ '.....###.###....',
+ '.....###.###....',
+])
+FRAMES += [P_UPWHIP]
+FRAME_NAMES += ['P_UPWHIP']
 NF = len(FRAMES)
 
 

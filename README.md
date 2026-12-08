@@ -1,52 +1,49 @@
-# CIRCUS TONY — V1.0
+# CIRCUS TONY V1.1 — La maldición dimensional
 
 **ZX Spectrum 48K · Carga única · © 2026 Tony C. Ware**
 
 > Una idea original de Lolocop llevada al Más Allá por Tony C. Ware.
 
+![Carátula oficial](04_Arte/CIRCUS_TONY_CARATULA_ULTRA_HD.png)
+
 ## ¡BIENVENIDO AL MAYOR ESPECTÁCULO DEL INFIERNO!
 
-El Gran Circo Maravillas estaba en plena función cuando la maldición cayó sobre la carpa. Los temibles Reyes Duende han tomado el control del espectáculo. Sus legiones de duendes satánicos han invadido la pista, enloqueciendo a los leones y sembrando el camino de mortales aros de fuego.
+Una maldición ha caído sobre el Gran Circo Maravillas. Tony debe enfrentarse a duendes satánicos, murciélagos, leones y aros de fuego para derrotar a los tres Reyes Duende. Pero ahora, tras vencerlos, se revelan sus verdaderas formas infernales: el Bufón, el Ilusionista y Pulpoth.
 
-Todo parece perdido, pero aún queda una esperanza: **TONY**, el valiente domador. Armado con su látigo y sus reflejos de acero, deberá superar quince actos y derrotar a los tres Reyes Duende antes de que caiga el telón definitivo.
+## V1.1 — edición oficial
 
-## Características
+- 15 actos, director procedural, NORMAL y HARDCORE, AROS SIN FIN.
+- Tres Reyes Duende y tres nuevas segundas formas gigantes en los actos 5, 10 y 15.
+- Combate vertical con látigo y bolas de fuego descendentes.
+- Público reactivo, récords, rachas, demostración y vueltas sucesivas.
+- Final original conservado. Edición pública sin trucos ni selector oculto.
 
-- 15 actos de combate y acrobacias.
-- Director procedural de oleadas.
-- Tres jefes finales con bolas de fuego.
-- NORMAL y HARDCORE.
-- AROS SIN FIN como modo independiente.
-- Público reactivo, multiplicadores, récords y demostración automática.
-- Menú navegable con teclado o joystick Kempston autodetectado.
+![Jefes gigantes](04_Arte/Jefes_gigantes/jefes_preview.png)
+
+## Descargas y documentación
+
+[Última Release](https://github.com/OnRail76/Circus-Tony-ZX/releases/latest) · [TAP](01_Juego/circus_tony.tap) · [SNA](01_Juego/circus_tony.sna) · [Suplemento V1.1](03_Documentacion/CIRCUS_TONY_V1.1_Suplemento.pdf) · [Dossier histórico V1.0](03_Documentacion/CIRCUS_TONY_V1.0_Dossier.pdf)
 
 ## Controles
 
 | Acción | Teclado | Kempston |
 |---|---|---|
-| Movimiento | O / P / Q / A | Direcciones |
-| Látigo o salto según el acto | Espacio | Fuego |
-| Seleccionar menú | Q / A | Arriba / abajo |
-| Confirmar | Espacio | Fuego |
+| Menú | Q/A | Arriba/abajo |
+| Movimiento | O/P/Q/A | Direcciones |
+| Látigo/salto/confirmar | ESPACIO | Fuego |
+| Jefes gigantes | O/P + ESPACIO | Izquierda/derecha + fuego |
+| Pausa | H | — |
 
-## Descargas
+Kempston autodetectado; no Sinclair. Los récords duran la sesión.
 
-La edición definitiva incluye TAP, SNA, fuentes, atlas, manual, dossier y carátula Ultra HD. Descarga la edición definitiva en [Release V1.0](https://github.com/OnRail76/Circus-Tony-ZX/releases/tag/v1.0).
+## Compilar
 
-- [TAP](01_Juego/circus_tony.tap) · [SNA](01_Juego/circus_tony.sna)
-- [Dossier ilustrado](03_Documentacion/CIRCUS_TONY_V1.0_Dossier.pdf)
-- [Fuentes y compilación](02_Fuentes/LEEME.txt)
+Desde `02_Fuentes`: `python3 construir.py`, `python3 verificar.py`. Pillow solo para regenerar el arte gigante. Verificación estructural, no nueva prueba independiente en emulador.
 
-## Créditos y licencia
+## Créditos
 
-Una idea original de Lolocop llevada al Más Allá por Tony C. Ware.
+Lolocop: idea y prototipo original. Tony C. Ware: dirección creativa y diseño. Asistencia de Claude en la primera implementación y ChatGPT en la recuperación y ampliación.
 
-Código bajo licencia MIT. Los recursos artísticos y musicales se rigen por derechos separados. © 2026 Tony C. Ware.
+**¡EL INFIERNO NUNCA CIERRA SUS PUERTAS!**
 
-![Carátula oficial](04_Arte/CIRCUS_TONY_CARATULA_ULTRA_HD.png)
-
-<!-- circus-title-revision -->
-
-## Última edición: V1.0 — revisión de título
-
-[Descargar la última Release](https://github.com/OnRail76/Circus-Tony-ZX/releases/latest). El título indica 50+ puntos por aro y muestra el aro actualizado. Sin cambios jugables.
+Edición pública: sin invulnerabilidad secreta, selector de fase ni snapshots de acceso directo. La documentación histórica V1.0 no describe las opciones vigentes.

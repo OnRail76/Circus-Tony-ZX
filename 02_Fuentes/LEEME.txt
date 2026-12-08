@@ -1,12 +1,10 @@
-CIRCUS TONY V1.0 — (compilación V0.5.1 aprobada) — ZX Spectrum 48K — (c) 2026 Tony C. Ware
+CIRCUS TONY V1.1 — LA MALDICIÓN DIMENSIONAL — ZX Spectrum 48K — (c) 2026 Tony C. Ware
 Origen: El Domador, prototipo de Lolocop. Inspiración: Circus Charlie.
 Base: V0.4, probada por el autor. Carga única.
 
 MENU
 Menú navegable: Q/A o arriba/abajo del Kempston. ESPACIO/fuego confirma.
 NORMAL, HARDCORE, AROS SIN FIN. Teclado y Kempston autodetectado simultáneos.
-5: selector de fase oculto (cicla 01–15); 6: alterna invulnerabilidad de prueba.
-También izquierda, soltar, izquierda, soltar, fuego en título: alternar truco.
 O/P o Z/X, Q/A: movimiento en combate. ESPACIO/fuego: látigo.
 En aros solo ESPACIO/fuego: saltar. H: pausa. Los récords duran la sesión.
 
@@ -42,11 +40,11 @@ cantidad de aros, sino por agotar vidas.
 BUILD
 python3 construir.py — genera TAP y SNA.
 python3 verificar.py — checksums TAP, contenido y tamaño SNA, límites RAM.
-Código comienza en 0x8000, sprites predesplazados 0xB000–0xD9FF,
-entidades desde 0xDC00. 28 fotogramas predesplazados (0xB000–0xD9FF).
+Código comienza en 0x6800, sprites predesplazados 0xB000–0xDB7F,
+entidades desde 0xDC00. 29 fotogramas predesplazados.
 Los 22 fotogramas anteriores, tiles, logotipo y fuente son idénticos a V0.4.
 
-ESTADO: edición V1.0 aprobada por el autor. Base V0.5.1 con revisión exclusivamente visual del título (50+ y miniatura del aro actual).
+ESTADO: V1.1 aprobada por el autor, basada en V1.0 aprobada con título corregido. Ver CAMBIOS_V1.1.txt.
 Verificación estructural y recompilación reproducible; sin nueva prueba independiente en emulador.
 NOVEDADES V0.5
 - Impacto: estrella XOR temporal sin cambiar atributos de sprites ajenos.
@@ -61,7 +59,7 @@ NOVEDADES V0.5
 - Decoración de carpa y barandilla diferenciada por tercio de campaña.
 - Dos fotogramas de aros con fuego animado, racha visible y velocidad máxima
   de 5 píxeles por actualización. Hardcore y vueltas elevan su velocidad.
-- Menú protegido de sobreescritura por la autodetección Kempston; selector
-  y truco muestran estado en la fila libre sobre el lema.
 - No se altera el arte de las criaturas ni del público. Normal y Hardcore
   comparten tabla de campaña. La dificultad necesita validación jugando.
+
+Edición pública: sin invulnerabilidad secreta, selector de fase ni snapshots de acceso directo. La documentación histórica V1.0 no describe las opciones vigentes.
