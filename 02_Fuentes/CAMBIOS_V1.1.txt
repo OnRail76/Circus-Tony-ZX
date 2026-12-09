@@ -17,9 +17,21 @@ energía del látigo, barra de jefe, HUD, explosión y protección de Tony del
 motor anterior. El nuevo fotograma de Tony conecta el látigo con la mano.
 Al ganar se añade una recompensa de 1000 puntos y se ejecuta la progresión
 anterior, con su corazón de recompensa y siguiente acto cuando corresponda.
-No se han modificado los 28 fotogramas originales, público, tiles, fuente,
+No se han modificado los 28 fotogramas anteriores, público, tiles, fuente,
 logo ni música. El público queda sustituido por la máscara solo durante
 estos enfrentamientos. Los tres reyes normales y AROS SIN FIN se conservan.
+
+CLÍMAX FINAL — RODAS II (después de Pulpoth)
+- Tras el último Rey Duende y su segunda forma: pantalla negra, Tony solo,
+  200 interrupciones PAL de silencio (4 s), estrellas en desplazamiento vertical
+  y entrada sonora mecánica con beeper.
+- RODAS II procede de NEPTUNO ATACA ZX V1.1.4. Se recorta únicamente el margen
+  vacío del original: 124 × 84 píxeles útiles; lienzo 128 × 88 sin reescalado.
+- 26 golpes; cuatro orígenes de proyectil y disparos dirigidos a la columna de
+  Tony, salvas adicionales a media energía, hasta tres proyectiles activos.
+- El motor vertical, los controles y la pantalla de victoria se reutilizan.
+  No se conceden vidas por la transición (las vidas extra por puntos siguen
+  siendo las normales del juego). El director y la campaña se conservan.
 
 El TAP/SNA circus_tony es la compilación normal completa.
 
@@ -30,4 +42,4 @@ Verificación estructural y conservación de recursos completadas. No se ha
 realizado ejecución Z80 en emulador; colisiones, tiempos, equilibrio y
 transiciones no han sido verificados de manera independiente en emulador.
 
-Edición pública: sin invulnerabilidad secreta, selector de fase ni snapshots de acceso directo. La documentación histórica V1.0 no describe las opciones vigentes.
+Edición pública: sin invulnerabilidad secreta, selector de fase ni snapshots de acceso directo. El atlas único sustituye la documentación antigua.

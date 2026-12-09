@@ -16,13 +16,12 @@ Una maldición ha caído sobre el Gran Circo Maravillas. Tony debe enfrentarse a
 - Tres Reyes Duende y tres nuevas segundas formas gigantes en los actos 5, 10 y 15.
 - Combate vertical con látigo y bolas de fuego descendentes.
 - Público reactivo, récords, rachas, demostración y vueltas sucesivas.
-- Final original conservado. Edición pública sin trucos ni selector oculto.
+- Final original conservado, con una sorpresa adicional tras el último encuentro. Edición pública sin trucos ni selector oculto.
 
-![Jefes gigantes](04_Arte/Jefes_gigantes/jefes_preview.png)
 
 ## Descargas y documentación
 
-[Última Release](https://github.com/OnRail76/Circus-Tony-ZX/releases/latest) · [TAP](01_Juego/circus_tony.tap) · [SNA](01_Juego/circus_tony.sna) · [Suplemento V1.1](03_Documentacion/CIRCUS_TONY_V1.1_Suplemento.pdf) · [Dossier histórico V1.0](03_Documentacion/CIRCUS_TONY_V1.0_Dossier.pdf)
+[Última Release](https://github.com/OnRail76/Circus-Tony-ZX/releases/latest) · [TAP](01_Juego/circus_tony.tap) · [SNA](01_Juego/circus_tony.sna) · [Atlas completo V1.1 (incluye spoilers)](03_Documentacion/CIRCUS_TONY_V1.1_ATLAS.pdf)
 
 ## Controles
 
@@ -46,4 +45,4 @@ Lolocop: idea y prototipo original. Tony C. Ware: dirección creativa y diseño.
 
 **¡EL INFIERNO NUNCA CIERRA SUS PUERTAS!**
 
-Edición pública: sin invulnerabilidad secreta, selector de fase ni snapshots de acceso directo. La documentación histórica V1.0 no describe las opciones vigentes.
+Edición pública: sin invulnerabilidad secreta, selector de fase ni snapshots de acceso directo. El atlas único incluye manual, bestiario, memoria de desarrollo y crítica de dirección.

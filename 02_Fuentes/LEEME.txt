@@ -44,7 +44,7 @@ Código comienza en 0x6800, sprites predesplazados 0xB000–0xDB7F,
 entidades desde 0xDC00. 29 fotogramas predesplazados.
 Los 22 fotogramas anteriores, tiles, logotipo y fuente son idénticos a V0.4.
 
-ESTADO: V1.1 aprobada por el autor, basada en V1.0 aprobada con título corregido. Ver CAMBIOS_V1.1.txt.
+ESTADO: V1.1 con nuevo clímax final, candidata a validación en Fuse. La base V1.1 sin trucos fue aprobada previamente. Ver CAMBIOS_V1.1.txt.
 Verificación estructural y recompilación reproducible; sin nueva prueba independiente en emulador.
 NOVEDADES V0.5
 - Impacto: estrella XOR temporal sin cambiar atributos de sprites ajenos.
@@ -62,4 +62,4 @@ NOVEDADES V0.5
 - No se altera el arte de las criaturas ni del público. Normal y Hardcore
   comparten tabla de campaña. La dificultad necesita validación jugando.
 
-Edición pública: sin invulnerabilidad secreta, selector de fase ni snapshots de acceso directo. La documentación histórica V1.0 no describe las opciones vigentes.
+Edición pública: sin invulnerabilidad secreta, selector de fase ni snapshots de acceso directo. El atlas único sustituye la documentación antigua.

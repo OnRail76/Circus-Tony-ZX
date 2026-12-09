@@ -828,7 +828,7 @@ prd_do: push bc
         ld a,(pl_dfid)
         cp 0xFF
         jr z,prd_nb
-        ld a,SAND
+        call giant_background_player
         ld (sa_t),a
         ld (sa_b),a
         ld a,(pl_drow)
@@ -3402,7 +3402,37 @@ rank_shift:
         djnz rank_shift
         ret
 ; V0.5 presentation and damage. ROM FRAMES advances at 50 Hz (PAL).
+giant_background_player:
+        ld a,(giant_on)
+        or a
+        ld a,SAND
+        ret z
+        jp giant_background
 player_colors:
+        ld a,(giant_on)
+        or a
+        jr z,pc_classic
+        ld a,(boss_n)
+        cp 4
+        jr nz,pc_classic
+        ld a,(death_timer)
+        or a
+        jr z,pc_space_alive
+        ld a,0x42
+        ld l,a
+        ret
+pc_space_alive:
+        ld a,e
+        or a
+        jr z,pc_space_visible
+        xor a
+        ld l,a
+        ret
+pc_space_visible:
+        ld a,0x47
+        ld l,a
+        ret
+pc_classic:
         ld a,(death_timer)
         or a
         jr z,pc_alive

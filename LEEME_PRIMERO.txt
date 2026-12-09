@@ -4,15 +4,15 @@ Una idea original de Lolocop llevada al Más Allá por Tony C. Ware.
 
 01_Juego: TAP y SNA oficiales.
 02_Fuentes: código, datos y herramientas de compilación/verificación.
-03_Documentacion: dossier histórico V1.0 y suplemento ilustrado V1.1.
+03_Documentacion: atlas único ilustrado V1.1 (contiene spoilers).
 04_Arte: carátula Ultra HD, sprites y nuevas máscaras reales.
 05_Historia: documentación y capturas del prototipo, anecdotario.
 
-La V1.1 es la edición aprobada por el autor. Se han eliminado los trucos y accesos de prueba.
+La base V1.1 fue aprobada por el autor; el nuevo clímax final está pendiente de prueba en Fuse. Se han eliminado los trucos y accesos de prueba.
 La protección normal de dos segundos tras perder una vida permanece.
 Kempston autodetectado o teclado O/P/Q/A/ESPACIO. Sinclair no soportado.
-El final se conserva. RODAS II no forma parte de esta versión.
+El final de victoria se conserva; hay un nuevo encuentro previo.
 Verificación estructural y recompilación reproducible; sin nueva prueba
 independiente en emulador. SHA256SUMS.txt verifica todo el contenido.
 
-Edición pública: sin invulnerabilidad secreta, selector de fase ni snapshots de acceso directo. La documentación histórica V1.0 no describe las opciones vigentes.
+Edición pública: sin invulnerabilidad secreta, selector de fase ni snapshots de acceso directo. Los PDF anteriores han sido sustituidos por el atlas único.

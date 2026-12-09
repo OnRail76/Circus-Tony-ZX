@@ -112,6 +112,9 @@ giant_label:
 giant_frame:
         ; Erase previous whip before updating projectiles or Tony.
         call giant_whip_erase
+        ld a,(boss_n)
+        cp 4
+        call z,rodas_stars_tick
         ld a,(giant_flash)
         or a
         jr z,giant_flash_done
@@ -217,9 +220,14 @@ giant_shot_loop:
         ; Pulpoth occasionally sends a second shot in its enraged phase.
         ld a,(boss_n)
         cp 3
-        jr nz,giant_render
+        jr c,giant_render
+        ld b,11
+        cp 4
+        jr nz,giant_rage_limit
+        ld b,14
+giant_rage_limit:
         ld a,(giant_hp)
-        cp 11
+        cp b
         jr nc,giant_render
         call rnd
         and 1
@@ -239,7 +247,7 @@ giant_shot_step:
         ld b,a
         ld c,(ix+1)
         ld hl,tile_blank
-        ld a,SAND
+        call giant_background
         call draw_cell
         inc (ix+0)
         ld a,(ix+0)
@@ -248,7 +256,7 @@ giant_shot_step:
         ld b,a
         ld c,(ix+1)
         ld hl,giant_fire_tile
-        ld a,0x72
+        call giant_fire_attr
         jp draw_cell
 giant_shot_end:
         ld (ix+0),0
@@ -301,7 +309,7 @@ giant_delay2:
 giant_delay3:
         ld a,(boss_n)
         cp 3
-        jr nz,giant_delay4
+        jr c,giant_delay4
         ld a,(giant_hp)
         cp 11
         jr nc,giant_delay4
@@ -347,9 +355,39 @@ giant_eye_ok:
         add a,c
         jr giant_origin_set
 giant_origin3:
+        ld a,(boss_n)
+        cp 4
+        jr z,rodas_origin
         call rnd
         and 15
         add a,8
+        jr giant_origin_set
+rodas_origin:
+        ; Four weapon modules, plus a shot aimed at Tony's current column.
+        call rnd
+        and 7
+        cp 4
+        jr nc,rodas_aim
+        ld e,a
+        ld d,0
+        ld hl,rodas_origins
+        add hl,de
+        ld a,(hl)
+        jr giant_origin_set
+rodas_aim:
+        ld a,(px)
+        add a,8
+        rrca
+        rrca
+        rrca
+        and 31
+        cp 8
+        jr nc,rodas_aim_high
+        ld a,8
+rodas_aim_high:
+        cp 24
+        jr c,giant_origin_set
+        ld a,23
 giant_origin_set:
         ld c,a
         ; Avoid overlapping active columns.
@@ -378,7 +416,7 @@ giant_spawn_ok:
         ld (ix+1),c
         ld b,12
         ld hl,giant_fire_tile
-        ld a,0x72
+        call giant_fire_attr
         jp draw_cell
 
 ; XOR a vertical lash in the clear strip, leaving projectile tiles intact.
@@ -439,6 +477,11 @@ giant_whip_pixel:
 giant_face_flash:
         ld hl,0x5848
         ld b,9
+        ld a,(boss_n)
+        cp 4
+        jr nz,giant_flash_row
+        ld hl,0x5808
+        ld b,11
 giant_flash_row:
         push bc
         ld b,16
@@ -476,6 +519,9 @@ giant_burst:
         djnz giant_burst
         ld a,100
         call add_score10
+        ld a,(boss_n)
+        cp 3
+        jp z,rodas_enter
         xor a
         ld (giant_on),a
         ld (giant_attack),a
@@ -506,3 +552,202 @@ s_giant1: DB "BUFON: FORMA INFERNAL",0
 s_giant2: DB "ILUSIONISTA: FORMA REAL",0
 s_giant3: DB "PULPOTH: DIOS DEL CIRCO",0
 
+
+; RODAS II: original Neptuno Ataca ZX bitmap, shared vertical combat.
+; Stars live outside the projectile strip and above the player.
+rodas_enter:
+        xor a
+        ld (giant_attack),a
+        ld (giant_line),a
+        ld (giant_flash),a
+        ld (giant_shots),a
+        ld (giant_shots+2),a
+        ld (giant_shots+4),a
+        ld (spark_timer),a
+        ld (spark_drawn),a
+        ld (inv),a
+        ld (bordr),a
+        out (0xFE),a
+        ld hl,0
+        ld (fx_ptr),hl
+        ld a,4
+        ld (boss_n),a
+        ld a,26
+        ld (boss_max),a
+        ld (giant_hp),a
+        ld a,1
+        ld (boss_on),a
+        call cls
+        ld a,0xFF
+        ld (pl_dfid),a
+        call player_redraw
+        ld b,200
+rodas_silence:
+        halt
+        djnz rodas_silence
+        xor a
+        ld (rodas_star_offset),a
+        ld a,1
+        ld (rodas_intro_flag),a
+        ld b,16
+rodas_intro:
+        push bc
+        call rodas_stars_step
+        halt
+        halt
+        ; Low mechanical pulse, swept by the entrance counter.
+        pop bc
+        push bc
+        ld a,b
+        add a,a
+        add a,70
+        ld l,a
+        ld h,0
+        ld de,32
+        call tone
+        call rnd
+        and 63
+        add a,35
+        ld l,a
+        ld h,0
+        ld de,16
+        call tone
+        pop bc
+        djnz rodas_intro
+        ; Remove stars in central space before displaying the original ship.
+        call rodas_star_row_start
+        ld hl,tile_blank
+        call rodas_star_pass
+        xor a
+        ld (rodas_intro_flag),a
+        call rodas_stars_step
+        ld hl,giant_art4
+        ld b,0
+rodas_artrow:
+        ld c,8
+rodas_artcol:
+        push hl
+        ld de,8
+        add hl,de
+        ld a,(hl)
+        pop hl
+        call draw_cell
+        inc hl
+        inc c
+        ld a,c
+        cp 24
+        jr nz,rodas_artcol
+        inc b
+        ld a,b
+        cp 11
+        jr nz,rodas_artrow
+        call draw_hud
+        ; draw_act writes row 11; keep the lash's clear strip.
+        ld b,11
+        ld c,0
+rodas_clear_label:
+        ld hl,tile_blank
+        ld a,0x47
+        call draw_cell
+        inc c
+        ld a,c
+        cp 32
+        jr nz,rodas_clear_label
+        ld hl,s_rodas
+        ld b,21
+        ld c,11
+        ld a,0x46
+        ld (ps_attr),a
+        call print_str
+        ld a,8
+        ld (giant_wait),a
+        ld a,3
+        ld (giant_tick),a
+        ld hl,sfx_boss
+        call queue_fx
+        jp frame_end
+
+rodas_stars_tick:
+        ld a,(frame)
+        and 1
+        ret nz
+rodas_stars_step:
+        call rodas_star_row_start
+        ld hl,tile_blank
+        call rodas_star_pass
+        ld a,(rodas_star_offset)
+        inc a
+        and 127
+        ld (rodas_star_offset),a
+        ld hl,rodas_star_tile
+        ld b,8
+        xor a
+rodas_star_zero:
+        ld (hl),a
+        inc hl
+        djnz rodas_star_zero
+        ld a,(rodas_star_offset)
+        and 7
+        ld e,a
+        ld d,0
+        ld hl,rodas_star_tile
+        add hl,de
+        ld (hl),0x10
+        call rodas_star_row_start
+        ld hl,rodas_star_tile
+        jr rodas_star_pass
+rodas_star_row_start:
+        ld a,(rodas_star_offset)
+        srl a
+        srl a
+        srl a
+        ld (rodas_star_row),a
+        ret
+rodas_star_pass:
+        ld (rodas_star_ptr),hl
+        ld c,0
+rodas_star_loop:
+        ld a,(rodas_star_row)
+        ld b,a
+        ld hl,(rodas_star_ptr)
+        ld a,0x47
+        call draw_cell
+        ld a,(rodas_star_row)
+        add a,3
+        and 15
+        ld (rodas_star_row),a
+        inc c
+        ld a,c
+        cp 8
+        jr nz,rodas_star_next
+        ld a,(rodas_intro_flag)
+        or a
+        jr nz,rodas_star_next
+        ld c,24
+rodas_star_next:
+        ld a,c
+        cp 32
+        jr nz,rodas_star_loop
+        ret
+
+giant_background:
+        ld a,(boss_n)
+        cp 4
+        ld a,SAND
+        ret nz
+        ld a,0x47
+        ret
+giant_fire_attr:
+        ld a,(boss_n)
+        cp 4
+        ld a,0x72
+        ret nz
+        ld a,0x42
+        ret
+rodas_intro_flag: DB 0
+rodas_star_offset: DB 0
+rodas_star_row: DB 0
+rodas_star_ptr: DW 0
+rodas_star_tile: DB 0,0,0,0x10,0,0,0,0
+rodas_origins: DB 9,13,18,22
+s_rodas: DB "RODAS II",0

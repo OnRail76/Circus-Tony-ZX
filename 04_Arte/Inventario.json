@@ -27,7 +27,8 @@
     "P_CHEER",
     "P_SPARK",
     "HOOP_ALT_TOP",
-    "HOOP_ALT_BOTTOM"
+    "HOOP_ALT_BOTTOM",
+    "P_UPWHIP"
   ],
   "tiles": [
     "tile_blank",
@@ -43,5 +44,40 @@
     "tile_pole"
   ],
   "font": "ASCII 32–95",
-  "format": "PNG RGBA: bit 1 negro, bit 0 transparente; atributos de color no incluidos en sprites"
+  "format": "PNG RGBA: bit 1 negro, bit 0 transparente; atributos de color no incluidos en sprites",
+  "jefes_gigantes": [
+    {
+      "nombre": "Bufón",
+      "lienzo": [
+        128,
+        72
+      ]
+    },
+    {
+      "nombre": "Ilusionista",
+      "lienzo": [
+        128,
+        72
+      ]
+    },
+    {
+      "nombre": "Pulpoth",
+      "lienzo": [
+        128,
+        72
+      ]
+    },
+    {
+      "nombre": "RODAS II",
+      "lienzo": [
+        128,
+        88
+      ],
+      "original": [
+        124,
+        84
+      ],
+      "procedencia": "https://github.com/OnRail76/Neptuno-Ataca-ZX/blob/main/DESARROLLO/V1.1.4/FUENTES/assets/rodas_PNG.png"
+    }
+  ]
 }

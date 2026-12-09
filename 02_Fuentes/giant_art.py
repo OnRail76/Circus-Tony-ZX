@@ -2,7 +2,7 @@ from PIL import Image,ImageDraw
 from pathlib import Path
 # 128x72, one bitmap and one attribute per 8x8 cell. Black paper.
 def make(n):
- im=Image.new('1',(128,72)); d=ImageDraw.Draw(im)
+ im=Image.new('1',(128,88 if n==3 else 72)); d=ImageDraw.Draw(im)
  def p(points,fill=1): d.polygon(points,fill=fill)
  def e(box,fill=1): d.ellipse(box,fill=fill)
  def line(points,w=2,fill=1): d.line(points,fill=fill,width=w)
@@ -34,15 +34,21 @@ def make(n):
   p([(37,30),(55,34),(59,43),(45,45)],0); p([(91,30),(73,34),(69,43),(83,45)],0)
   e((46,36,51,42)); e((77,36,82,42)); e((50,45,78,67),0)
   for x in range(53,78,6): p([(x,48),(x+4,48),(x+2,55)]); p([(x,64),(x+4,64),(x+2,58)])
+ elif n==3:
+  # Original NEPTUNO ATACA ZX sprite; crop empty margins and fit without distortion.
+  source=Image.open(Path(__file__).with_name('rodas_original.png')).convert('1')
+  source=source.crop(source.getbbox())
+  im.paste(source,(2,2))
  return im
 palette={0:(0,0,0),2:(255,0,0),3:(255,0,255),5:(0,255,255),6:(255,255,0),7:(255,255,255)}
 def data(n):
  im=make(n); out=[]; preview=Image.new('RGB',im.size)
- for cy in range(9):
+ for cy in range(im.height//8):
   for cx in range(16):
    # coherent tile colors, no attribute clash
    if n==0: ink=3 if cy<3 else (7 if cy<6 else 2); ink=6 if cy==3 and cx in (0,1,14,15) else ink
    elif n==1: ink=7 if cy>=2 or cx<5 or cx>10 else 3
+   elif n==3: ink=2 if 6<=cx<=9 and 4<=cy<=6 else 7
    else: ink=6 if cy<2 and 5<=cx<=10 else 3; ink=7 if cy>=6 and 6<=cx<=9 else ink
    for y in range(8):
     v=0
@@ -53,7 +59,7 @@ def data(n):
    out.append(0x40|ink)
  return out,preview
 if __name__=='__main__':
- out=[]; sheet=Image.new('RGB',(384,72))
- for n in range(3):
-  a,p=data(n); sheet.paste(p,(128*n,0)); p.resize((512,288),Image.Resampling.NEAREST).save(f'jefe_{n+1}.png'); out.append(f'giant_art{n+1}:'); out += [' DB '+','.join(map(str,a[i:i+18])) for i in range(0,len(a),18)]
- Path('giant_art.asm').write_text('\n'.join(out)+'\n'); sheet.resize((1536,288),Image.Resampling.NEAREST).save('jefes_preview.png')
+ out=[]; sheet=Image.new('RGB',(512,88))
+ for n in range(4):
+  a,p=data(n); sheet.paste(p,(128*n,0)); p.resize((512,p.height*4),Image.Resampling.NEAREST).save(f'jefe_{n+1}.png'); out.append(f'giant_art{n+1}:'); out += [' DB '+','.join(map(str,a[i:i+18])) for i in range(0,len(a),18)]
+ Path('giant_art.asm').write_text('\n'.join(out)+'\n'); sheet.resize((2048,352),Image.Resampling.NEAREST).save('jefes_preview.png')
