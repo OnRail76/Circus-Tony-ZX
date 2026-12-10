@@ -1,4 +1,1 @@
-Gráfico original de NEPTUNO ATACA ZX V1.1.4.
-https://github.com/OnRail76/Neptuno-Ataca-ZX/blob/main/DESARROLLO/V1.1.4/FUENTES/assets/rodas_PNG.png
-SHA-256: c75ae49f18025da0f663473e1e615ec1787086cbe49a9173fe363c55b521a3c8
-PNG original: 144 × 104; caja útil 124 × 84. Sin redibujo ni reescalado. Alineación 128 × 88, atributos blancos y núcleo rojo.
+RODAS II: rediseño aprobado para CIRCUS TONY, inspirado en el invasor de NEPTUNO ATACA ZX. El PNG histórico se conserva como referencia, no se usa en el juego. Lienzo nativo 128 × 88, tinta única por celda 8 × 8 y papel negro.

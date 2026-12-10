@@ -553,7 +553,7 @@ s_giant2: DB "ILUSIONISTA: FORMA REAL",0
 s_giant3: DB "PULPOTH: DIOS DEL CIRCO",0
 
 
-; RODAS II: original Neptuno Ataca ZX bitmap, shared vertical combat.
+; RODAS II: Circus Tony redesigned bitmap, shared vertical combat.
 ; Stars live outside the projectile strip and above the player.
 rodas_enter:
         xor a
@@ -614,7 +614,7 @@ rodas_intro:
         call tone
         pop bc
         djnz rodas_intro
-        ; Remove stars in central space before displaying the original ship.
+        ; Remove stars in central space before displaying the redesigned ship.
         call rodas_star_row_start
         ld hl,tile_blank
         call rodas_star_pass

@@ -35,20 +35,25 @@ def make(n):
   e((46,36,51,42)); e((77,36,82,42)); e((50,45,78,67),0)
   for x in range(53,78,6): p([(x,48),(x+4,48),(x+2,55)]); p([(x,64),(x+4,64),(x+2,58)])
  elif n==3:
-  # Original NEPTUNO ATACA ZX sprite; crop empty margins and fit without distortion.
-  source=Image.open(Path(__file__).with_name('rodas_original.png')).convert('1')
-  source=source.crop(source.getbbox())
-  im.paste(source,(2,2))
+  # Native Circus Tony redesign: black paper and one ink per 8x8 cell.
+  source=Image.open(Path(__file__).with_name('rodas_circus.png')).convert('RGB')
+  from PIL import ImageChops
+  rr,gg,bb=source.split()
+  im.paste(ImageChops.lighter(ImageChops.lighter(rr,gg),bb).point(lambda x: 255 if x else 0,'1'),(0,0))
  return im
 palette={0:(0,0,0),2:(255,0,0),3:(255,0,255),5:(0,255,255),6:(255,255,0),7:(255,255,255)}
 def data(n):
  im=make(n); out=[]; preview=Image.new('RGB',im.size)
+ native=Image.open(Path(__file__).with_name('rodas_circus.png')).convert('RGB') if n==3 else None
  for cy in range(im.height//8):
   for cx in range(16):
    # coherent tile colors, no attribute clash
    if n==0: ink=3 if cy<3 else (7 if cy<6 else 2); ink=6 if cy==3 and cx in (0,1,14,15) else ink
    elif n==1: ink=7 if cy>=2 or cx<5 or cx>10 else 3
-   elif n==3: ink=2 if 6<=cx<=9 and 4<=cy<=6 else 7
+   elif n==3:
+    colors=set(native.crop((cx*8,cy*8,cx*8+8,cy*8+8)).getdata())-{(0,0,0)}
+    assert len(colors)<=1
+    ink=next((k for k,v in palette.items() if v in colors),7)
    else: ink=6 if cy<2 and 5<=cx<=10 else 3; ink=7 if cy>=6 and 6<=cx<=9 else ink
    for y in range(8):
     v=0

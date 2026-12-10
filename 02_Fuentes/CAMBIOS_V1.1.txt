@@ -25,8 +25,8 @@ CLÍMAX FINAL — RODAS II (después de Pulpoth)
 - Tras el último Rey Duende y su segunda forma: pantalla negra, Tony solo,
   200 interrupciones PAL de silencio (4 s), estrellas en desplazamiento vertical
   y entrada sonora mecánica con beeper.
-- RODAS II procede de NEPTUNO ATACA ZX V1.1.4. Se recorta únicamente el margen
-  vacío del original: 124 × 84 píxeles útiles; lienzo 128 × 88 sin reescalado.
+- RODAS II procede de NEPTUNO ATACA, con un rediseño gráfico para CIRCUS TONY:
+  lienzo 128 × 88, atributos nativos 8 × 8 y papel negro.
 - 26 golpes; cuatro orígenes de proyectil y disparos dirigidos a la columna de
   Tony, salvas adicionales a media energía, hasta tres proyectiles activos.
 - El motor vertical, los controles y la pantalla de victoria se reutilizan.
